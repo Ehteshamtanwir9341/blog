@@ -1,0 +1,34 @@
+posts (Array)
+│
+├── posts[0] (Object)
+│     ├── id
+│     ├── username
+│     └── content
+│
+├── posts[1] (Object)
+│     ├── id
+│     ├── username
+│     └── content
+│
+└── posts[2] (Object)
+      ├── id
+      ├── username
+      └── content  
+
+let posts = [
+    {
+        id: uuidv4(),
+        username: "jack",
+        content: "I love starting my mornings..."
+    },
+    {
+        id: uuidv4(),
+        username: "martin",
+        content: "I am a kind and hardworking person..."
+    },
+    {
+        id: uuidv4(),
+        username: "holland",
+        content: "Today was a wonderful day..."
+    }
+];

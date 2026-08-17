@@ -1,0 +1,90 @@
+// PART-1
+1.const express = require("express");
+➡️ Imports the Express package so we can create a web server.
+
+2.const app = express();
+➡️ Creates an Express application and stores it in app.
+
+3.const port = 8080;
+➡️ Stores the port number (8080) where the server will run.
+
+4.const path = require("path");
+➡️ Imports the path module to safely work with file and folder paths.
+
+5.const { v4: uuidv4 } = require("uuid");
+
+6.➡️ Imports the UUID package and renames the v4 function to uuidv4.
+It is used to create unique IDs.
+Example:
+let id = uuidv4();
+// Output: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+
+7.const methodOverride = require("method-override");
+➡️ Imports the method-override package, which lets HTML forms use PUT,
+PATCH, and DELETE requests.
+
+PART-2
+8.app.use(express.urlencoded({ extended: true }));
+➡️ Reads data sent from HTML forms (<input> and <textarea>) and stores it in req.body.
+Example:
+<input name="username">
+If the user enters:
+Alex
+Then:
+req.body.username
+// "Alex"
+
+9.app.use(methodOverride("_method"));
+➡️ Looks for _method in the URL and changes the request method.
+Example:
+POST /posts/1?_method=PATCH
+
+Express treats it as:
+PATCH /posts/1
+
+
+PART-3
+10.app.set("view engine", "ejs");
+➡️ Tells Express that the project uses EJS as the template engine.
+
+So you can write:
+
+11.res.render("home");
+instead of:
+res.render("home.ejs");
+app.set("views", path.join(__dirname, "views"));
+➡️ Tells Express that all .ejs files are inside the views folder.
+Example:
+
+project/
+│
+├── views/
+│   ├── home.ejs
+│   ├── edit.ejs
+│   └── show.ejs
+app.use(express.static(path.join(__dirname, "public")));
+➡️ Makes the public folder available to the browser. It is used for static files like CSS, JavaScript, and images.
+
+Example folder:
+public/
+│
+├── style.css
+├── script.js
+└── logo.png
+
+REVISION TABLE:
++-----------------------------------------------+---------------------------------------------------+
+| Code                                          | Meaning                                           |
++-----------------------------------------------+---------------------------------------------------+
+| const express = require("express");                      | Imports the Express package.           |
+| const app = express();                                   | Creates an Express application.        |
+| const port = 8080;                                       | Stores the server port number.         |
+| const path = require("path");                            | Imports the Path module for file paths.|
+| const { v4: uuidv4 } = require("uuid");                  | Imports UUID to generate unique IDs.   |
+| const methodOverride = require("method-override");       | Imports Method Override package.       |
+| app.use(express.urlencoded({ extended: true }));         | Reads HTML form data into req.body.    |
+| app.use(methodOverride("_method"));                      | Allows PATCH/DELETE requests from forms|
+| app.set("view engine", "ejs");                           | Sets EJS as the template engine.       |
+| app.set("views", path.join(__dirname, "views"));         | Sets the location of EJS files.        |
+| app.use(express.static(path.join(__dirname, "public"))); | Serves CSS, JS, and images.            |
++-----------------------------------------------+---------------------------------------------------+

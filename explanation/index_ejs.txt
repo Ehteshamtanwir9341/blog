@@ -1,0 +1,65 @@
+Here's the same code explained in a short and easy way:
+
+1.<% for (let post of posts) { %>
+
+➡️ Loop through every post in the posts array.
+
+2.<div class="post">
+
+➡️ Create a container for one post.
+
+3.<h3><%= post.username %></h3>
+
+➡️ Display the username of the current post.
+
+4.<p><%= post.content %></p>
+
+➡️ Display the content of the current post.
+
+5.<a href="/posts/<%= post.id %>">Details</a>
+
+➡️ Create a Details link for that specific post.
+
+Example:
+
+6./posts/123
+<a href="/posts/<%= post.id %>/edit">Edit</a>
+
+➡️ Create an Edit link for that specific post.
+
+Example:
+
+7./posts/123/edit
+<form method="POST" action="/posts/<%= post.id %>?_method=DELETE">
+
+➡️ Create a form to delete the current post.
+
+8.POST is used because HTML forms don't support DELETE.
+?_method=DELETE tells Express (using method-override) to treat it as a DELETE request.
+<button type="submit">Delete</button>
+
+➡️ Clicking this button deletes the post.
+
+9.</form>
+
+➡️ End the form.
+
+10.</div>
+
+➡️ End the post container.
+
+11.<hr>
+
+➡️ Draw a horizontal line between posts.
+
+12.<% } %>
+
+➡️ End the for loop.
+
+13.<a href="/posts/new">Create New Post</a>
+
+➡️ Opens the page to create a new post.
+
+The most important thing to remember is:
+<% ... %> → Run JavaScript only (no output).
+<%= ... %> → Run JavaScript and print the result on the page.

@@ -1,0 +1,44 @@
+Here's a simple explanation of each line:
+
+1.<h2>Edit your post</h2>
+
+➡️ Displays the heading "Edit your post".
+
+2.<p>Post id : <%= post.id %></p>
+
+➡️ Shows the ID of the post.
+
+Example:
+Post id : 123
+
+3.<p>Post username : <%= post.username %></p>
+
+➡️ Shows the username of the person who created the post.
+
+Example:
+
+Post username : john
+4.<form method="post" action="/posts/<%= post.id %>?_method=PATCH">
+
+➡️ Creates a form to update the post.
+
+5.method="post" → HTML forms support only GET and POST.
+?_method=PATCH → Tells Express (using method-override) to treat this request as a PATCH request.
+/posts/<%= post.id %> → Sends the update for that specific post.
+
+Example:
+
+/posts/123?_method=PATCH
+<textarea rows="10" cols="25" name="content">
+    <%= post.content %>
+</textarea>
+
+➡️ Creates a text box for editing the post.
+
+rows="10" → Height of 10 lines.
+cols="25" → Width of 25 characters.
+name="content" → The edited text will be sent as content.
+<%= post.content %> → Shows the current post content inside the textarea so the user can edit it.
+<button>Submit</button>
+
+➡️ When clicked, it sends the updated content to the server.

@@ -1,0 +1,9 @@
+app.get("/posts/new", (req, res) => {
+    res.render("new");
+});
+Easy explanation:
+app.get("/posts/new") → When the user visits /posts/new.
+res.render("new") → Opens the new.ejs page (the form to create a new post).
+In one line:
+
+When the user goes to /posts/new, Express shows the new.ejs page.

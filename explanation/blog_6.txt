@@ -1,0 +1,17 @@
+app.patch("/posts/:id", (req, res) => {
+➡️ Handles a PATCH request to update a post with a specific id.
+
+let { id } = req.params;
+➡️ Gets the post id from the URL.
+
+let { content } = req.body;
+➡️ Gets the new content entered by the user from the form.
+
+let post = posts.find((p) => p.id === id);
+➡️ Finds the post whose id matches the URL.
+
+post.content = content;
+➡️ Replaces the old content with the new content.
+
+res.redirect("/posts");
+➡️ After updating, sends the user back to the all posts page.

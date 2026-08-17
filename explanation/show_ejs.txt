@@ -1,0 +1,42 @@
+This is an EJS file that shows the details of one blog post.
+
+1.<h2>Here is your post in details</h2>
+Displays the heading:
+"Here is your post in details"
+
+2.<p>Post id : <%= post.id %></p>
+<%= %> prints data from EJS.
+post.id shows the ID of the post.
+
+Example:
+Post id : 123
+3.<div class="post">
+Creates a <div> with the CSS class post.
+Used to style the post.
+
+4.<h3 class="user">@<%= post.username %></h3>
+Shows the username of the person who created the post.
+class="user" is for CSS styling.
+
+Example:
+
+@max
+5.<h4><%= post.content %></h4>
+Displays the content (text) of the blog post.
+
+Example:
+
+I love learning Node.js!
+</div>
+Closes the <div>.
+<a href="/posts">Back</a>
+Creates a Back link.
+When clicked, it goes to /posts, which usually shows all blog posts.
+
+Summary::
+
+<%= post.id %> → Shows the post ID.
+<%= post.username %> → Shows the username.
+<%= post.content %> → Shows the blog content.
+<a href="/posts">Back</a> → Goes back to the list of all posts.
+class="post" and class="user" → Used only for CSS styling.

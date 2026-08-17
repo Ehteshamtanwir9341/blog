@@ -1,0 +1,12 @@
+app.get("/posts/:id", (req, res) => {
+    let { id } = req.params;
+    let post = posts.find((p) => p.id === id);
+
+    res.render("show", { post });
+});
+
+---------------------------<>----------------------------------
+app.get("/posts/:id") → Handles requests like /posts/1, /posts/2, etc.
+req.params.id → Gets the id from the URL.
+posts.find((p) => p.id === id) → Searches the posts array for the post with that id.
+res.render("show", { post }) → Sends the found post to show.ejs to display it.

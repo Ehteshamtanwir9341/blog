@@ -1,0 +1,8 @@
+app.listen(port, ...) 
+→ Starts the Express server on the given port (e.g., 8080).
+
+() => { ... } 
+→ Runs after the server starts successfully.
+
+console.log(...) →
+Prints a message in the terminal showing where the server is running

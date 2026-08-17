@@ -1,0 +1,9 @@
+app.get("/posts", (req, res) => {
+    res.render("index", { posts });
+});
+Easy explanation:
+app.get("/posts") → Runs when the user visits /posts.
+res.render("index", { posts }) → Opens the index.ejs page and sends the posts array to it, so all posts can be displayed.
+In one line:
+
+When the user visits /posts, Express opens index.ejs and shows all the posts.

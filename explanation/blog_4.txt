@@ -1,0 +1,26 @@
+app.post("/posts", (req, res) => {
+    let { username, content } = req.body;
+
+    posts.push({
+        id: uuidv4(),
+        username,
+        content
+    });
+
+    res.redirect("/posts");
+});
+Easy explanation:
+app.post("/posts") 
+→ Runs when the user submits the new post form.
+req.body 
+→ Gets the username and content entered in the form.
+
+posts.push(...) 
+→ Adds a new post to the posts array.
+id: uuidv4() → 
+Creates a unique ID for the new post.
+res.redirect("/posts") 
+→ Goes back to the All Posts page.
+In one line:
+
+Get the form data → create a new post with a unique ID → save it → show all posts.

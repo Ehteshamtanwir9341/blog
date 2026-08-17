@@ -1,0 +1,159 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background: #1e293b;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+h1{
+    text-align:center;
+    color:#fff;
+    margin-bottom:35px;
+    font-size:42px;
+    letter-spacing:1px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.post{
+    width:70%;
+    margin:25px auto;
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:.3s;
+}
+
+.post:hover{
+    transform:translateY(-5px);
+}
+
+.user{
+    color:#0d6efd;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.content{
+    font-size:18px;
+    color:#444;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+a{
+    display:inline-block;
+    text-decoration:none;
+    background:#0d6efd;
+    color:white;
+    padding:10px 18px;
+    border-radius:8px;
+    margin-right:10px;
+    transition:.3s;
+    font-weight:500;
+}
+
+a:hover{
+    background:#084298;
+}
+
+form{
+    margin-top:15px;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:14px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    margin-top:10px;
+    margin-bottom:20px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#0d6efd;
+}
+
+textarea{
+    resize:none;
+}
+
+button{
+    background:#198754;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#146c43;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.delete-btn:hover{
+    background:#b02a37;
+}
+
+.create-post{
+    display:block;
+    width:220px;
+    text-align:center;
+    margin:40px auto;
+    background:#6610f2;
+}
+
+.create-post:hover{
+    background:#520dc2;
+}
+
+hr{
+    width:70%;
+    margin:30px auto;
+    border:none;
+    height:1px;
+    background:#ddd;
+}
+
+p{
+    margin-bottom:15px;
+}
+
+.details{
+    width:70%;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.back{
+    margin-top:20px;
+    display:inline-block;
+}

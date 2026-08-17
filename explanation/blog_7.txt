@@ -1,0 +1,14 @@
+This route deletes a post.
+app.delete("/posts/:id", (req, res) => {
+➡️ When a DELETE request comes to /posts/:id, this function runs.
+
+let { id } = req.params;
+➡️ Gets the id from the URL.
+Example: /posts/123 → id = "123"
+
+posts = posts.filter((p) => p.id !== id);
+➡️ filter() creates a new array by keeping all posts except the one whose id matches.
+So the selected post is removed.
+
+res.redirect("/posts");
+➡️ After deleting, the user is sent back to the All Posts page.

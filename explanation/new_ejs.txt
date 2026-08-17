@@ -1,0 +1,52 @@
+Here's a short and easy explanation of each line:
+
+1.<form method="post" action="/posts">
+Creates a form.
+
+2.method="post" 
+→ Sends data to the server.
+
+3.action="/posts" 
+→ Sends the data to the /posts route.
+
+4.<input placeholder="enter username" name="username" />
+Creates a text input box.
+
+5.placeholder 
+→ Shows "enter username" inside the box.
+
+6.name="username" → The entered value is sent as username.
+
+7.<br/><br/>
+Adds two line breaks (empty space).
+
+8.<textarea placeholder="write your blog" name="content"></textarea>
+Creates a large text box for writing the blog.
+
+9.placeholder → Shows "write your blog".
+name="content" → The written text is sent as content.
+
+10.<br/>
+Adds one line break.
+
+11.<button>Submit Post</button>
+Creates a Submit button.
+When clicked, it sends the form data to the server.
+
+12.</form>
+Ends the form.
+What happens when you click Submit Post?
+If the user enters:
+Username: Alex
+Blog: Hello everyone!
+
+The browser sends:
+username = Alex
+content = Hello everyone!
+
+to:
+POST /posts
+So, in Express, you can access it using:
+
+req.body.username
+req.body.content
