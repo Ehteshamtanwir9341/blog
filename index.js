@@ -37,18 +37,23 @@ let posts = [
 // =================== ROUTES ===================
 
 //1
+app.get("/", (req, res) => {
+    res.send("Hello World");
+});
+
+//2
 // Show all posts
 app.get("/posts", (req, res) => {
     res.render("index", { posts });
 });
 
-// 2
+// 3
 // Form to create a new post
 app.get("/posts/new", (req, res) => {
     res.render("new");
 });
 
-// 3
+// 4
 // Show a single post
 app.get("/posts/:id", (req, res) => {
     let { id } = req.params;
@@ -57,7 +62,7 @@ app.get("/posts/:id", (req, res) => {
     res.render("show", { post });
 });
 
-// 4
+// 5
 // Create a post
 app.post("/posts", (req, res) => {
     let { username, content } = req.body;
@@ -71,7 +76,7 @@ app.post("/posts", (req, res) => {
     res.redirect("/posts");
 });
 
-// 5
+// 6
 // Form to edit a post
 app.get("/posts/:id/edit", (req, res) => {
     let { id } = req.params;
@@ -81,7 +86,7 @@ app.get("/posts/:id/edit", (req, res) => {
     res.render("edit", { post });
 });
 
-// 6
+// 7
 // Update a post
 app.patch("/posts/:id", (req, res) => {
     let { id } = req.params;
@@ -94,7 +99,7 @@ app.patch("/posts/:id", (req, res) => {
     res.redirect("/posts");
 });
 
-// 7
+// 8
 // Delete a post
 app.delete("/posts/:id", (req, res) => {
     let { id } = req.params;
